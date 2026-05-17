@@ -1,0 +1,14 @@
+target/
+*.log
+venv/
+__pycache__/
+*.pyc
+.env
+pdf_magic_old/
+frontend/
+*.wav
+*.mp3
+*.zip
+Procfile
+requirements.txt
+install-maven.ps1

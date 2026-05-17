@@ -1,0 +1,28 @@
+module PdfCorba {
+    typedef sequence<octet> OctetSeq;
+    typedef sequence<OctetSeq> OctetSeqSeq;
+
+    struct PdfInfo {
+        string filename;
+        long size_kb;
+        long size_mb;
+        long pages;
+        boolean encrypted;
+        string title;
+        string author;
+        string creator;
+        string producer;
+        string page_dims;
+    };
+
+    interface PDFService {
+        OctetSeq merge(in OctetSeqSeq files);
+        OctetSeq split(in OctetSeq file, in long start, in long end);
+        string extractText(in OctetSeq file);
+        OctetSeq toImage(in OctetSeq file, in long dpi);
+        OctetSeq createPdf(in string content);
+        OctetSeq protect(in OctetSeq file, in string password);
+        OctetSeq removePage(in OctetSeq file, in long pageIndex);
+        PdfInfo info(in OctetSeq file);
+    };
+};

@@ -1,0 +1,9 @@
+target/
+*.log
+*.tmp
+*.bak
+.git
+.gitignore
+README.md
+**/node_modules
+**/bower_components

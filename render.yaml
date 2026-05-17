@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pdf-magic-pro
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: JAVA_OPTS
+        value: -Xms256m -Xmx512m
+      - key: SERVER_PORT
+        value: 10000
